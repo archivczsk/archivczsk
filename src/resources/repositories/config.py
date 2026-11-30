@@ -4,7 +4,7 @@ Created on 11.8.2012
 
 @author: marko
 '''
-from ...compat import DMM_IMAGE
+from ...engine.player.info import videoPlayerInfo, stype2auto_used_player
 
 # just dummy implementation, for extracting texts - real translation will be done when settings will be shown
 def _(s):
@@ -15,10 +15,16 @@ for i in range(4, 30, 1):
 	choicelist_timeout.append(("%d" % i, "%d s" % i))
 choicelist_timeout.append(("0", "∞"))
 
-available_players=[ _('Default'), 'gstplayer', 'exteplayer3' ]
+def get_available_player_values(allow_dvb=False, allow_dvb_ts=False):
+	available_players = [("0", _('Default')) ]
+	for stype in videoPlayerInfo.getAvailablePlayersRefs(allow_dvb):
+		available_players.append((stype2auto_used_player(stype), videoPlayerInfo.getPlayerNameByStype(stype)))
 
-if DMM_IMAGE:
-	available_players.extend(['DMM', 'DVB (OE>=2.5)'] )
+	if allow_dvb_ts:
+		available_players.append(("5", _('DVB TS')))
+
+	return available_players
+
 
 #define settings which will apply for every addon
 global_addon_settings = [
@@ -35,8 +41,8 @@ global_addon_settings = [
 			{
 				'label': _("Used player"),
 				'id': 'auto_used_player',
-				'type': 'enum',
-				'lvalues': '|'.join(available_players),
+				'type': 'keyenum',
+				'values': '|'.join([ '{};{}'.format(x[0], x[1]) for x in get_available_player_values()]),
 				'default': '0'
 			}
 		]

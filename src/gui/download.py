@@ -20,7 +20,7 @@ from ..engine.tools.lang import _
 from ..engine.downloader import DownloadManager
 from ..engine.tools import util
 from ..engine.items import PVideo
-from ..engine.player.info import player2stype
+from ..engine.player.info import auto_used_player2stype
 from ..gsession import GlobalSession
 from . import info
 from .base import BaseArchivCZSKScreen, BaseArchivCZSKMenuListScreen
@@ -388,7 +388,7 @@ class ArchivCZSKDownloadsScreen(BaseArchivCZSKMenuListScreen, DownloadList):
 		self.name = name
 		self.content_provider = content_provider
 		from ..engine.player.player import Player
-		stype = player2stype( self.content_provider.video_addon.settings.get_setting('auto_used_player') )
+		stype = auto_used_player2stype( self.content_provider.video_addon.settings.get_setting('auto_used_player') )
 		self.player = Player(session, self.workingFinished, stype=stype)
 		self.sort_options = [{'id':'az', 'name':_('Sort alphabetically')},
 							 {'id':'date', 'name':_('Sort by date')},

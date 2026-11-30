@@ -94,6 +94,83 @@ config.plugins.archivCZSK.trakt.refresh_token=ConfigText()
 config.plugins.archivCZSK.trakt.expiration=ConfigNumber()
 
 # #################################################################################################
+# ############ Paths ##############################################################################
+# #################################################################################################
+
+def changeLogPath(configElement):
+	log.changePath(configElement.value)
+
+config.plugins.archivCZSK.dataPath = ConfigDirectory(default=os.path.join(PLUGIN_PATH, "resources/data"))
+config.plugins.archivCZSK.downloadsPath = ConfigDirectory(default="/media/hdd")
+config.plugins.archivCZSK.posterPath = ConfigDirectory(default="/tmp")
+config.plugins.archivCZSK.tmpPath = ConfigDirectory(default="/tmp")
+config.plugins.archivCZSK.logPath = ConfigDirectory(default="/tmp")
+config.plugins.archivCZSK.logPath.addNotifier(changeLogPath)
+
+def get_path_settings():
+	_ = tr
+	list = []
+	list.append(getConfigListEntry(_("Data path"), config.plugins.archivCZSK.dataPath))
+	list.append(getConfigListEntry(_("Temp path"), config.plugins.archivCZSK.tmpPath))
+	list.append(getConfigListEntry(_("Downloads path"), config.plugins.archivCZSK.downloadsPath))
+	list.append(getConfigListEntry(_("Posters path"), config.plugins.archivCZSK.posterPath))
+
+	list.append(getConfigListEntry(_("Log path"), config.plugins.archivCZSK.logPath))
+	return list
+
+# #################################################################################################
+# ########## Misc #################################################################################
+# #################################################################################################
+
+def changeLogMode(configElement):
+	log.changeMode(int(configElement.value))
+
+def restartHttpServer(configElement):
+	from .engine.httpserver import ArchivCZSKHttpServer
+	try:
+		ArchivCZSKHttpServer.get_instance().start_listening(True)
+	except:
+		log.error( "Failed to restart internal HTTP server\n%s" % traceback.format_exc() )
+
+choicelist = [('1', _("info")), ('2', _("debug"))]
+config.plugins.archivCZSK.debugMode = ConfigSelectionTr(tr, default='1', choices=choicelist)
+config.plugins.archivCZSK.bugReports = ConfigYesNo(default=True)
+config.plugins.archivCZSK.debugMode.addNotifier(changeLogMode)
+config.plugins.archivCZSK.showBrokenAddons = ConfigYesNo(default=True)
+config.plugins.archivCZSK.showNotSupportedAddons = ConfigYesNo(default=True)
+config.plugins.archivCZSK.cleanupBrokenAddons = ConfigYesNo(default=True)
+config.plugins.archivCZSK.showVideoSourceSelection = ConfigYesNo(default=True)
+config.plugins.archivCZSK.convertPNG = ConfigYesNo(default=True)
+config.plugins.archivCZSK.confirmExit = ConfigYesNo(default=False)
+config.plugins.archivCZSK.httpPort = ConfigInteger(default=18888, limits=(1,65535))
+config.plugins.archivCZSK.httpPort.addNotifier(restartHttpServer, initial_call=False)
+config.plugins.archivCZSK.httpLocalhost = ConfigYesNo(default=False)
+config.plugins.archivCZSK.httpLocalhost.addNotifier(restartHttpServer, initial_call=False)
+config.plugins.archivCZSK.send_usage_stats = ConfigYesNo(default=True)
+
+def get_misc_settings():
+	_ = tr
+	list = []
+	list.append(getConfigListEntry(_("Debug mode"), config.plugins.archivCZSK.debugMode))
+	list.append(getConfigListEntry(_("Allow sending bug reports on addon error"), config.plugins.archivCZSK.bugReports))
+	list.append(getConfigListEntry(_("Allow preloading of addons on start"), config.plugins.archivCZSK.preload))
+	list.append(getConfigListEntry(_("Confirm exit when closing plugin"), config.plugins.archivCZSK.confirmExit))
+	list.append(getConfigListEntry(_("Show broken addons"), config.plugins.archivCZSK.showBrokenAddons))
+	list.append(getConfigListEntry(_("Show not supported addons"), config.plugins.archivCZSK.showNotSupportedAddons))
+	list.append(getConfigListEntry(_("On update remove broken and not supported addons"), config.plugins.archivCZSK.cleanupBrokenAddons))
+	list.append(getConfigListEntry(_("Show video source selection"), config.plugins.archivCZSK.showVideoSourceSelection))
+	list.append(getConfigListEntry(_("Convert captcha images to 8bit"), config.plugins.archivCZSK.convertPNG))
+	list.append(getConfigListEntry(_("Internal HTTP server listen port"), config.plugins.archivCZSK.httpPort ))
+	list.append(getConfigListEntry(_("Run HTTP only for internal addons usage"), config.plugins.archivCZSK.httpLocalhost ))
+	if config.plugins.archivCZSK.update_branch.value == 'testing':
+		config.plugins.archivCZSK.send_usage_stats.setValue(True)
+	else:
+		list.append(getConfigListEntry(_("Allow sending anonymous usage statistics"), config.plugins.archivCZSK.send_usage_stats))
+		pass
+
+	return list
+
+# #################################################################################################
 # ########### Main config #########################################################################
 # #################################################################################################
 
@@ -230,11 +307,19 @@ def get_main_settings():
 
 config.plugins.archivCZSK.videoPlayer = ConfigSubsection()
 
-config.plugins.archivCZSK.videoPlayer.replace_exteplayer3 = ConfigYesNo(default=False)
+config.plugins.archivCZSK.videoPlayer.replace_exteplayer3 = ConfigYesNo(default=True)
 config.plugins.archivCZSK.videoPlayer.autoPlay = ConfigYesNo(default=True)
 config.plugins.archivCZSK.videoPlayer.confirmExit = ConfigYesNo(default=False)
 config.plugins.archivCZSK.videoPlayer.subtitlesInAudioSelection = ConfigYesNo(default=True if image_is_openpli() else False)
 config.plugins.archivCZSK.videoPlayer.autoChangeAudio = ConfigYesNo(default=True)
+
+from .engine.player.info import videoPlayerInfo
+
+choicelist = [("auto", _("Choose automatically")) ]
+for stype in videoPlayerInfo.getAvailablePlayersRefs():
+	choicelist.append((str(stype), videoPlayerInfo.getPlayerNameByStype(stype)))
+
+config.plugins.archivCZSK.videoPlayer.default = ConfigSelectionTr(tr, default="auto", choices=choicelist)
 
 choicelist = []
 for i in range(10, 240, 5):
@@ -249,6 +334,7 @@ config.plugins.archivCZSK.videoPlayer.rtmpBuffer = ConfigSelection(default="1000
 def get_player_settings():
 	_ = tr
 	list = []
+	list.append(getConfigListEntry(_("Player used for video playback"), config.plugins.archivCZSK.videoPlayer.default))
 	list.append(getConfigListEntry(_("Replace installed exteplayer3 with ArchivCZSK version"), config.plugins.archivCZSK.videoPlayer.replace_exteplayer3))
 	list.append(getConfigListEntry(_("RTMP Timeout"), config.plugins.archivCZSK.videoPlayer.rtmpTimeout))
 	list.append(getConfigListEntry(_("RTMP Buffer"), config.plugins.archivCZSK.videoPlayer.rtmpBuffer))
@@ -285,83 +371,6 @@ def get_parental_settings(locked=False):
 		list.append(getConfigListEntry(_("Change parental control PIN"), config.plugins.archivCZSK.parental.pin_setup))
 		list.append(getConfigListEntry(_("Show adult content"), config.plugins.archivCZSK.parental.show_adult))
 		list.append(getConfigListEntry(_("Show posters for adult content"), config.plugins.archivCZSK.parental.show_posters))
-
-	return list
-
-# #################################################################################################
-# ############ Paths ##############################################################################
-# #################################################################################################
-
-def changeLogPath(configElement):
-	log.changePath(configElement.value)
-
-config.plugins.archivCZSK.dataPath = ConfigDirectory(default=os.path.join(PLUGIN_PATH, "resources/data"))
-config.plugins.archivCZSK.downloadsPath = ConfigDirectory(default="/media/hdd")
-config.plugins.archivCZSK.posterPath = ConfigDirectory(default="/tmp")
-config.plugins.archivCZSK.tmpPath = ConfigDirectory(default="/tmp")
-config.plugins.archivCZSK.logPath = ConfigDirectory(default="/tmp")
-config.plugins.archivCZSK.logPath.addNotifier(changeLogPath)
-
-def get_path_settings():
-	_ = tr
-	list = []
-	list.append(getConfigListEntry(_("Data path"), config.plugins.archivCZSK.dataPath))
-	list.append(getConfigListEntry(_("Temp path"), config.plugins.archivCZSK.tmpPath))
-	list.append(getConfigListEntry(_("Downloads path"), config.plugins.archivCZSK.downloadsPath))
-	list.append(getConfigListEntry(_("Posters path"), config.plugins.archivCZSK.posterPath))
-
-	list.append(getConfigListEntry(_("Log path"), config.plugins.archivCZSK.logPath))
-	return list
-
-# #################################################################################################
-# ########## Misc #################################################################################
-# #################################################################################################
-
-def changeLogMode(configElement):
-	log.changeMode(int(configElement.value))
-
-def restartHttpServer(configElement):
-	from .engine.httpserver import ArchivCZSKHttpServer
-	try:
-		ArchivCZSKHttpServer.get_instance().start_listening(True)
-	except:
-		log.error( "Failed to restart internal HTTP server\n%s" % traceback.format_exc() )
-
-choicelist = [('1', _("info")), ('2', _("debug"))]
-config.plugins.archivCZSK.debugMode = ConfigSelectionTr(tr, default='1', choices=choicelist)
-config.plugins.archivCZSK.bugReports = ConfigYesNo(default=True)
-config.plugins.archivCZSK.debugMode.addNotifier(changeLogMode)
-config.plugins.archivCZSK.showBrokenAddons = ConfigYesNo(default=True)
-config.plugins.archivCZSK.showNotSupportedAddons = ConfigYesNo(default=True)
-config.plugins.archivCZSK.cleanupBrokenAddons = ConfigYesNo(default=True)
-config.plugins.archivCZSK.showVideoSourceSelection = ConfigYesNo(default=True)
-config.plugins.archivCZSK.convertPNG = ConfigYesNo(default=True)
-config.plugins.archivCZSK.confirmExit = ConfigYesNo(default=False)
-config.plugins.archivCZSK.httpPort = ConfigInteger(default=18888, limits=(1,65535))
-config.plugins.archivCZSK.httpPort.addNotifier(restartHttpServer, initial_call=False)
-config.plugins.archivCZSK.httpLocalhost = ConfigYesNo(default=False)
-config.plugins.archivCZSK.httpLocalhost.addNotifier(restartHttpServer, initial_call=False)
-config.plugins.archivCZSK.send_usage_stats = ConfigYesNo(default=True)
-
-def get_misc_settings():
-	_ = tr
-	list = []
-	list.append(getConfigListEntry(_("Debug mode"), config.plugins.archivCZSK.debugMode))
-	list.append(getConfigListEntry(_("Allow sending bug reports on addon error"), config.plugins.archivCZSK.bugReports))
-	list.append(getConfigListEntry(_("Allow preloading of addons on start"), config.plugins.archivCZSK.preload))
-	list.append(getConfigListEntry(_("Confirm exit when closing plugin"), config.plugins.archivCZSK.confirmExit))
-	list.append(getConfigListEntry(_("Show broken addons"), config.plugins.archivCZSK.showBrokenAddons))
-	list.append(getConfigListEntry(_("Show not supported addons"), config.plugins.archivCZSK.showNotSupportedAddons))
-	list.append(getConfigListEntry(_("On update remove broken and not supported addons"), config.plugins.archivCZSK.cleanupBrokenAddons))
-	list.append(getConfigListEntry(_("Show video source selection"), config.plugins.archivCZSK.showVideoSourceSelection))
-	list.append(getConfigListEntry(_("Convert captcha images to 8bit"), config.plugins.archivCZSK.convertPNG))
-	list.append(getConfigListEntry(_("Internal HTTP server listen port"), config.plugins.archivCZSK.httpPort ))
-	list.append(getConfigListEntry(_("Run HTTP only for internal addons usage"), config.plugins.archivCZSK.httpLocalhost ))
-	if config.plugins.archivCZSK.update_branch.value == 'testing':
-		config.plugins.archivCZSK.send_usage_stats.setValue(True)
-	else:
-		list.append(getConfigListEntry(_("Allow sending anonymous usage statistics"), config.plugins.archivCZSK.send_usage_stats))
-		pass
 
 	return list
 

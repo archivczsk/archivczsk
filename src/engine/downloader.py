@@ -28,6 +28,7 @@ def get_ffmpeg_path():
 	for p in [
 		'/usr/lib/enigma2/python/Plugins/Extensions/archivCZSK/resources/repositories/addons/tools_player_armv7l/bin/ffmpeg',
 		'/usr/lib/enigma2/python/Plugins/Extensions/archivCZSK/resources/repositories/addons/tools_player_mips/bin/ffmpeg',
+		'/usr/lib/enigma2/python/Plugins/Extensions/archivCZSK/resources/repositories/addons/tools_player_aarch64/bin/ffmpeg',
 		'/usr/bin/ffmpeg']:
 		if os.path.isfile(p):
 			return p

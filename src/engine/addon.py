@@ -19,7 +19,7 @@ from .tools.lang import get_language_id
 from .tools.logger import log
 from .tools.lang import _
 from .tools.stbinfo import stbinfo
-from ..resources.repositories.config import global_addon_settings
+from ..resources.repositories.config import global_addon_settings, get_available_player_values
 from ..gui import menu, info, shortcuts, download
 from .contentprovider import VideoAddonContentProvider
 from .bgservice import AddonBackgroundService
@@ -723,6 +723,9 @@ class AddonSettings(object):
 			download_path = os.path.join(config.plugins.archivCZSK.downloadsPath.value, self.addon.get_real_id())
 			setattr(self.main, entry['id'], ConfigDirectory(default=download_path))
 
+		elif entry['type'] == 'player':
+			setattr(self.main, entry['id'], ConfigSelectionTr(partial(self._get_label, translator=entry.get('translator')), default='0', choices=get_available_player_values(True, entry['dvb_ts'] == 'true')))
+
 		else:
 			log.error('%s cannot initialize unknown entry %s', self, entry['type'])
 			return
@@ -759,6 +762,10 @@ class AddonSettings(object):
 
 		elif entry['type'] == 'download_path':
 			ret['type'] = 'text'
+
+		elif entry['type'] == 'player':
+			ret['choices'] = get_available_player_values(True, entry['dvb_ts'] == 'true')
+			ret['type'] = 'choice'
 
 		return ret
 

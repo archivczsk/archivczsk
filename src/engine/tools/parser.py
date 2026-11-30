@@ -59,6 +59,8 @@ class XBMCSettingsXMLParser(XMLParser):
 			entry['values'] = setting.attrib.get('values')
 		elif entry['type'] == 'keyenum':
 			entry['values'] = setting.attrib.get('values')
+		elif entry['type'] == 'player':
+			entry['dvb_ts'] = setting.attrib.get('dvb_ts') or 'false'
 		return entry
 
 

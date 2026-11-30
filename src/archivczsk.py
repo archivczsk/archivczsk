@@ -535,10 +535,11 @@ class ArchivCZSK():
 			# check if we have all players installed
 			from .engine.player.info import videoPlayerInfo
 
-			if DMM_IMAGE:
-				msg = None
-			elif not videoPlayerInfo.serviceappAvailable:
-				msg = _("By system check there was no system plugin with name ServiceApp detected. This means, that your system only supports video player integrated in enigma2. Some addons doesn't work properly with internal player or don't work at all. If you will have problem with playing some videos, try to install ServiceApp system plugin from feed of your distribution. Then you can change in addon settings used video player to exteplayer3 that can handle many video formats better.")
+			if not videoPlayerInfo.serviceappAvailable and not videoPlayerInfo.exteplayerServiceAvailable:
+				if DMM_IMAGE:
+					msg = _("For better experience, please install the ServiceApp system plugin. This will allow you to use exteplayer3 for video playback. Check https://github.com/Blacker91/exteplayer3-dreamos/ for more details.")
+				else:
+					msg = _("By system check there was no system plugin with name ServiceApp detected. This means, that your system only supports video player integrated in enigma2. Some addons doesn't work properly with internal player or don't work at all. If you will have problem with playing some videos, try to install ServiceApp system plugin from feed of your distribution. Then you can change in addon settings used video player to exteplayer3 that can handle many video formats better.")
 			else:
 				msg = None
 

@@ -13,7 +13,7 @@ from ..items import PExit, PVideo, PVideoResolved, PVideoNotResolved, PPlaylist
 from ..tools.util import toString
 from ...gui.common import showInfoMessage, showErrorMessage, showWarningMessage
 from ...colors import DeleteColors
-from ..player.info import videoPlayerInfo, player2stype
+from ..player.info import videoPlayerInfo, auto_used_player2stype
 from ...compat import DMM_IMAGE
 from ..trakttv import trakttv
 from ..serialize import is_serializable
@@ -213,7 +213,7 @@ class MediaItemHandler(ItemHandler):
 		if forced_player is not None:
 			stype = forced_player
 		else:
-			stype = player2stype( self.content_provider.video_addon.settings.get_setting('auto_used_player') )
+			stype = auto_used_player2stype( self.content_provider.video_addon.settings.get_setting('auto_used_player') )
 		log.info("stype: %s, forced_player: %s" % (str(stype), str(forced_player)))
 
 		if mode == 'play_playlist':
