@@ -11,8 +11,7 @@ from skin import parseColor
 from Screens.AudioSelection import AudioSelection
 from Screens.ChoiceBox import ChoiceBox
 from Screens.HelpMenu import HelpableScreen
-from Screens.InfoBarGenerics import (InfoBarShowHide,
-		InfoBarSeek, InfoBarAudioSelection, InfoBarNotifications, InfoBarSubtitleSupport)
+from Screens.InfoBarGenerics import InfoBarShowHide, InfoBarSeek, InfoBarAudioSelection, InfoBarNotifications, InfoBarSubtitleSupport, InfoBarCueSheetSupport
 from Screens.Screen import Screen
 from Tools.BoundFunction import boundFunction
 from Tools.Notifications import AddNotificationWithID, RemovePopup
@@ -594,7 +593,7 @@ class InfoBarSubservicesSupport(object):
 			self.seekToPts(self.session, self.__playpos)
 			del self.__playpos
 
-class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBarSubtitleSupport, InfoBarSeek,
+class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBarSubtitleSupport, InfoBarSeek, InfoBarCueSheetSupport,
 		InfoBarAudioSelection, InfoBarSubservicesSupport, InfoBarNotifications,
 		InfoBarShowHide, InfoBarAspectChange, HelpableScreen, Screen):
 
@@ -606,6 +605,7 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		InfoBarBase.__init__(self)
 		InfoBarShowHide.__init__(self)
 		InfoBarSeek.__init__(self)
+		InfoBarCueSheetSupport.__init__(self)
 		# disable slowmotion/fastforward
 		self.seekFwd = self.seekFwdManual
 		self.seekBack = self.seekBackManual
@@ -648,14 +648,18 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		self.skip_running = None
 		self.old_position = -1
 		self.auto_skip = {}
+		self.has_cue_sheets = False
 
 		self["actions"] = HelpableActionMap(self, "ArchivCZSKMoviePlayerActions", {
 			"showPlaylist": (boundFunction(self.player_callback, ("playlist", "show",)), _("Show playlist")),
 			"nextEntry": (boundFunction(self.player_callback, ("playlist", "next",)), _("Play next entry in playlist")),
 			"prevEntry": (boundFunction(self.player_callback, ("playlist", "prev",)), _("Play previous entry in playlist")),
 			"cancel": (self.__my_cancel, _("Exit player")),
-			"toggleShow": (boundFunction(self.toggleShow, aczsk=True), _("Show/hide infobar")),
+			"toggleShow": (self.toggleShow, _("Show/hide infobar")),
 			"switchPlayer": (boundFunction(self.player_callback, ("player_switch",)), _("Switch player type")),
+			"left": (self.handle_left, _("Jump to previous mark")),
+			"right": (self.handle_right, _("Jump to next mark")),
+			"ignore": (lambda: None, _("Ignored key"))
 		}, -2)
 
 		self.__event_tracker = ServiceEventTracker(screen=self, eventmap=
@@ -664,6 +668,27 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		})
 		self.onClose.append(self.__on_close)
 
+	def handle_left(self):
+		if hasattr(self, "jumpPreviousNextMark"):
+			log.debug("Currnt position: %s" % getPlayPositionInSeconds(self.session))
+
+			if self.jumpPreviousNextMark(lambda x: -x - 5 * 90000, self.has_cue_sheets):
+				try:
+					self.showAfterCuesheetOperation()
+				except:
+					pass
+
+	def handle_right(self):
+		if hasattr(self, "jumpPreviousNextMark"):
+			log.debug("Currnt position: %s" % getPlayPositionInSeconds(self.session))
+
+			if self.jumpPreviousNextMark(lambda x: x - 5 * 90000):
+				self.has_cue_sheets = True
+				try:
+					self.showAfterCuesheetOperation()
+				except:
+					pass
+
 	def __my_cancel(self):
 		if self.skip_dialog.is_shown:
 			log.debug("Hiding notification window")
@@ -671,16 +696,11 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		else:
 			self.player_callback(("exit",))
 
-	def toggleShow(self, aczsk=False):
-		if aczsk == False:
-			# this is hack to filter out double run on OpenATV images ...
-			return
-
+	def toggleShow(self):
 		if self.skip_dialog.is_shown:
 			self.skip_dialog.run_skip()
 		else:
 			# tries to call infobar's toggleShow() - this should be implemented in InfoBarShowHide, but nobody knows ...
-
 			try:
 #				InfoBarShowHide.toggleShow(self)
 				super(ArchivCZSKMoviePlayer, self).toggleShow()
@@ -1072,7 +1092,7 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 
 	def doSeek(self, pts ):
 		current_pts = getPlayPositionPts(self.session)
-		log.debug("do seek absolute: %s, current position: %s" % (pts, current_pts))
+		log.debug("Do seek absolute: %s (%s s), current position: %s (%s s)" % (pts, getPlayPositionInSeconds(self.session, pts), current_pts, getPlayPositionInSeconds(self.session, current_pts)))
 		self.old_position = getPlayPositionInSeconds(self.session, current_pts)
 
 		if self.check_seek_borders:

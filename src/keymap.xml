@@ -43,10 +43,13 @@
 		<key id="KEY_HOME" mapto="cancel" flags="m" />
 		<key id="KEY_ENTER" mapto="ok" flags="m" />
 		<key id="KEY_OK" mapto="ok" flags="m" />
+		<key id="KEY_OK" mapto="ignore" flags="b" />
 		<key id="KEY_UP" mapto="showPlaylist" flags="m" />
 		<key id="KEY_DOWN" mapto="showPlaylist" flags="m" />
 		<key id="KEY_LEFT" mapto="left" flags="m" />
 		<key id="KEY_RIGHT" mapto="right" flags="m" />
+		<key id="KEY_LEFT" mapto="ignore" flags="b" />
+		<key id="KEY_RIGHT" mapto="ignore" flags="b" />
 		<key id="KEY_INFO" mapto="toggleShow" flags="m" />
 		<key id="KEY_OK" mapto="toggleShow" flags="m" />
 		<key id="KEY_0" mapto="switchPlayer" flags="m" />

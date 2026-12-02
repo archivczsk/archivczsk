@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2-plugin-extension-archivczsk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:51+0100\n"
-"PO-Revision-Date: 2026-11-30 13:52+0100\n"
+"POT-Creation-Date: 2026-12-02 09:37+0100\n"
+"PO-Revision-Date: 2026-12-02 09:37+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: cs\n"
@@ -459,8 +459,8 @@ msgstr "Rychlost:"
 msgid "not finished"
 msgstr "nedokončeno"
 
-#: src/gui/download.py:229 src/engine/downloader.py:248
-#: src/engine/downloader.py:276
+#: src/gui/download.py:229 src/engine/downloader.py:249
+#: src/engine/downloader.py:277
 msgid "unknown"
 msgstr "neznámý"
 
@@ -826,281 +826,281 @@ msgstr "Stará verze byla zastavena"
 msgid "Initialising new version of ArchivCZSK"
 msgstr "Inicializace nové verze ArchivCZSK"
 
-#: src/settings.py:118 src/resources/repositories/config.py:54
-msgid "Automaticaly"
-msgstr "Automaticky"
-
-#: src/settings.py:118 src/resources/repositories/config.py:54
-msgid "Czech"
-msgstr "Čeština"
-
-#: src/settings.py:118 src/resources/repositories/config.py:54
-msgid "Slovak"
-msgstr "Slovenština"
-
-#: src/settings.py:118 src/resources/repositories/config.py:54
-msgid "English"
-msgstr "Angličtina"
-
-#: src/settings.py:124
-msgid "Don't change"
-msgstr "Neměnit"
-
-#: src/settings.py:139
-msgid "Stable"
-msgstr "Stabilní"
-
-#: src/settings.py:139
-msgid "Testing"
-msgstr "Testovací"
-
-#: src/settings.py:174
-msgid "Internal"
-msgstr "Vnitřní"
-
-#: src/settings.py:174
-msgid "CSFD"
-msgstr "CSFD"
-
-#: src/settings.py:174
-msgid "CSFDLite"
-msgstr "CSFDLite"
-
-#: src/settings.py:183
-msgid "Enable developer mode (use only for developing addons)"
-msgstr "Povolení režimu pro vývojáře (používejte pouze pro vývoj doplňků)"
-
-#: src/settings.py:185
-msgid "Plugin language"
-msgstr "Jazyk pluginu"
-
-#: src/settings.py:186
-msgid "Use background color and transparency from system"
-msgstr "Použít barvu pozadí a průhlednost ze systému"
-
-#: src/settings.py:188
-msgid "Background transparency (in %)"
-msgstr "Průhlednost pozadí (v %)"
-
-#: src/settings.py:189
-msgid "Background color (RGB format)"
-msgstr "Barva pozadí (formát RGB)"
-
-#: src/settings.py:190
-msgid "Font size in lists (in %)"
-msgstr "Velikost písma v seznamech (v %)"
-
-#: src/settings.py:191
-msgid "Enable colored items"
-msgstr "Povolit vyfarbování jednotlivých položek v seznamu"
-
-#: src/settings.py:192
-msgid "Default category"
-msgstr "Předvolená kategorie"
-
-#: src/settings.py:193
-msgid "Allow update check of ArchivCZSK and addons"
-msgstr "Povolit kontrolu aktualizací ArchivCZSK a doplňků"
-
-#: src/settings.py:195
-msgid "Enable automatic updates on background"
-msgstr "Povolit automatické aktualizace na pozadí"
-
-#: src/settings.py:197
-msgid "Update repository"
-msgstr "Aktualizační repozitář"
-
-#: src/settings.py:198
-msgid "Update channel"
-msgstr "Aktualizační kanál"
-
-#: src/settings.py:199
-msgid "Enable update without enigma restart"
-msgstr "Povolení aktualizace bez restartu enigmy"
-
-#: src/settings.py:200
-msgid "Show changelog after update"
-msgstr "Po aktualizaci zobrazit seznam změn"
-
-#: src/settings.py:201
-msgid "Check addons integrity"
-msgstr "Kontrolovat integritu doplňků"
-
-#: src/settings.py:202
-msgid "Update timeout"
-msgstr "Časový limit kontroly aktualizace"
-
-#: src/settings.py:206
-msgid "Show movie poster"
-msgstr "Zobrazit plakát filmu"
-
-#: src/settings.py:208
-msgid "Poster maximum processing size (in kB)"
-msgstr "Maximální velikost plakátu pro zpracování (v kB)"
-
-#: src/settings.py:209
-msgid "Max posters on HDD"
-msgstr "Max počet plakátů na disku"
-
-#: src/settings.py:213
-msgid "Add to extensions menu"
-msgstr "Přidat do menu rozšíření"
-
-#: src/settings.py:214
-msgid "Add to main menu"
-msgstr "Přidat do hlavního menu"
-
-#: src/settings.py:215
-msgid "Add archive enter shortcut to extensions menu"
-msgstr "Přidat zkratku pro vstup do archívu do menu rozšíření"
-
-#: src/settings.py:216
-msgid "Add search option in epg menu"
-msgstr "Přidat vyhledávání v archivu na dlouhé stisknutí EPG/INFO"
-
-#: src/settings.py:217
-msgid "Integrate into EPG viewer (need restart)"
-msgstr "Integrace do prohlížeče EPG (potřebný restart)"
-
-#: src/settings.py:219
-msgid "Number of history days in EPG viewer (need restart)"
-msgstr "Počet dnů historie v prohlížeči EPG (potřebný restart)"
-
-#: src/settings.py:220
-msgid "Add shortcut into OpenWebIf"
-msgstr "Přidat zástupce do OpenWebIf"
-
-#: src/settings.py:224
-msgid "CSFD plugin"
-msgstr "CSFD plugin"
-
-#: src/settings.py:240
-msgid "Choose automatically"
-msgstr "Vybrat automaticky"
-
-#: src/settings.py:259
-msgid "Player used for video playback"
-msgstr "Přehrávač používaný k přehrávání videa"
-
-#: src/settings.py:260
-msgid "Replace installed exteplayer3 with ArchivCZSK version"
-msgstr "Nahradit nainstalovaný exteplayer3 verzí z ArchivCZSK"
-
-#: src/settings.py:261
-msgid "RTMP Timeout"
-msgstr "Časový limit RTMP"
-
-#: src/settings.py:262
-msgid "RTMP Buffer"
-msgstr "RTMP zásobník"
-
-#: src/settings.py:263
-msgid "Confirm exit when closing player"
-msgstr "Potvrdit ukončení při opouštění přehrávače"
-
-#: src/settings.py:264
-msgid "Allow automatically changing audio track"
-msgstr "Povolit automatickou změnu zvukové stopy"
-
-#: src/settings.py:288
-msgid "Change parental control settings"
-msgstr "Změnit nastavení rodičovské kontroly"
-
-#: src/settings.py:290
-msgid "Your PIN code is set to default 0000. Please change it to your own value."
-msgstr "Váš PIN kód je nastaven na předvolený 0000. Prosím změňte ho na vaši vlastní hodnotu."
-
-#: src/settings.py:292
-msgid "Enable parental control"
-msgstr "Povolit rodičovskou kontrolu"
-
-#: src/settings.py:293
-msgid "Change parental control PIN"
-msgstr "Změnit PIN pro rodičovskou kontrolu"
-
-#: src/settings.py:294
-msgid "Show adult content"
-msgstr "Zobrazovat obsah pro dospělé"
-
-#: src/settings.py:295
-msgid "Show posters for adult content"
-msgstr "U obsahu pro dospělé zobrazovat postery"
-
-#: src/settings.py:316
+#: src/settings.py:113
 msgid "Data path"
 msgstr "Adresář pro data"
 
-#: src/settings.py:317
+#: src/settings.py:114
 msgid "Temp path"
 msgstr "Dočasný adresář"
 
-#: src/settings.py:318
+#: src/settings.py:115
 msgid "Downloads path"
 msgstr "Stahovat do"
 
-#: src/settings.py:319
+#: src/settings.py:116
 msgid "Posters path"
 msgstr "Plakáty stahovat do"
 
-#: src/settings.py:321
+#: src/settings.py:118
 msgid "Log path"
 msgstr "Logovat do"
 
-#: src/settings.py:338
+#: src/settings.py:135
 msgid "info"
 msgstr "info"
 
-#: src/settings.py:338
+#: src/settings.py:135
 msgid "debug"
 msgstr "debug"
 
-#: src/settings.py:357
+#: src/settings.py:154
 msgid "Debug mode"
 msgstr "Režim ladění"
 
-#: src/settings.py:358
+#: src/settings.py:155
 msgid "Allow sending bug reports on addon error"
 msgstr "Povolit posílání chybových hlášení při chybě doplňku"
 
-#: src/settings.py:359
+#: src/settings.py:156
 msgid "Allow preloading of addons on start"
 msgstr "Povolit přednačtení doplňků při startu"
 
-#: src/settings.py:360
+#: src/settings.py:157
 msgid "Confirm exit when closing plugin"
 msgstr "Potvrdit ukončení při opouštění modulu"
 
-#: src/settings.py:361
+#: src/settings.py:158
 msgid "Show broken addons"
 msgstr "Zobrazit nefunkční doplňky"
 
-#: src/settings.py:362
+#: src/settings.py:159
 msgid "Show not supported addons"
 msgstr "Zobrazit nepodporované doplňky"
 
-#: src/settings.py:363
+#: src/settings.py:160
 msgid "On update remove broken and not supported addons"
 msgstr "Při aktualizaci odstranit nefunkční a nepodporované doplňky"
 
-#: src/settings.py:364
+#: src/settings.py:161
 msgid "Show video source selection"
 msgstr "Zobrazit výběr zdroje videa"
 
-#: src/settings.py:365
+#: src/settings.py:162
 msgid "Convert captcha images to 8bit"
 msgstr "Konvertovat captcha obrázky na 8bitové"
 
-#: src/settings.py:366
+#: src/settings.py:163
 msgid "Internal HTTP server listen port"
 msgstr "Port interního HTTP serveru"
 
-#: src/settings.py:367
+#: src/settings.py:164
 msgid "Run HTTP only for internal addons usage"
 msgstr "Spustit HTTP server jen pro interní použití doplňkami"
 
-#: src/settings.py:371
+#: src/settings.py:168
 msgid "Allow sending anonymous usage statistics"
 msgstr "Povolit posílání anonymních statistik používání pluginu"
+
+#: src/settings.py:194 src/resources/repositories/config.py:58
+msgid "Automaticaly"
+msgstr "Automaticky"
+
+#: src/settings.py:194 src/resources/repositories/config.py:58
+msgid "Czech"
+msgstr "Čeština"
+
+#: src/settings.py:194 src/resources/repositories/config.py:58
+msgid "Slovak"
+msgstr "Slovenština"
+
+#: src/settings.py:194 src/resources/repositories/config.py:58
+msgid "English"
+msgstr "Angličtina"
+
+#: src/settings.py:200
+msgid "Don't change"
+msgstr "Neměnit"
+
+#: src/settings.py:215
+msgid "Stable"
+msgstr "Stabilní"
+
+#: src/settings.py:215
+msgid "Testing"
+msgstr "Testovací"
+
+#: src/settings.py:250
+msgid "Internal"
+msgstr "Vnitřní"
+
+#: src/settings.py:250
+msgid "CSFD"
+msgstr "CSFD"
+
+#: src/settings.py:250
+msgid "CSFDLite"
+msgstr "CSFDLite"
+
+#: src/settings.py:259
+msgid "Enable developer mode (use only for developing addons)"
+msgstr "Povolení režimu pro vývojáře (používejte pouze pro vývoj doplňků)"
+
+#: src/settings.py:261
+msgid "Plugin language"
+msgstr "Jazyk pluginu"
+
+#: src/settings.py:262
+msgid "Use background color and transparency from system"
+msgstr "Použít barvu pozadí a průhlednost ze systému"
+
+#: src/settings.py:264
+msgid "Background transparency (in %)"
+msgstr "Průhlednost pozadí (v %)"
+
+#: src/settings.py:265
+msgid "Background color (RGB format)"
+msgstr "Barva pozadí (formát RGB)"
+
+#: src/settings.py:266
+msgid "Font size in lists (in %)"
+msgstr "Velikost písma v seznamech (v %)"
+
+#: src/settings.py:267
+msgid "Enable colored items"
+msgstr "Povolit vyfarbování jednotlivých položek v seznamu"
+
+#: src/settings.py:268
+msgid "Default category"
+msgstr "Předvolená kategorie"
+
+#: src/settings.py:269
+msgid "Allow update check of ArchivCZSK and addons"
+msgstr "Povolit kontrolu aktualizací ArchivCZSK a doplňků"
+
+#: src/settings.py:271
+msgid "Enable automatic updates on background"
+msgstr "Povolit automatické aktualizace na pozadí"
+
+#: src/settings.py:273
+msgid "Update repository"
+msgstr "Aktualizační repozitář"
+
+#: src/settings.py:274
+msgid "Update channel"
+msgstr "Aktualizační kanál"
+
+#: src/settings.py:275
+msgid "Enable update without enigma restart"
+msgstr "Povolení aktualizace bez restartu enigmy"
+
+#: src/settings.py:276
+msgid "Show changelog after update"
+msgstr "Po aktualizaci zobrazit seznam změn"
+
+#: src/settings.py:277
+msgid "Check addons integrity"
+msgstr "Kontrolovat integritu doplňků"
+
+#: src/settings.py:278
+msgid "Update timeout"
+msgstr "Časový limit kontroly aktualizace"
+
+#: src/settings.py:282
+msgid "Show movie poster"
+msgstr "Zobrazit plakát filmu"
+
+#: src/settings.py:284
+msgid "Poster maximum processing size (in kB)"
+msgstr "Maximální velikost plakátu pro zpracování (v kB)"
+
+#: src/settings.py:285
+msgid "Max posters on HDD"
+msgstr "Max počet plakátů na disku"
+
+#: src/settings.py:289
+msgid "Add to extensions menu"
+msgstr "Přidat do menu rozšíření"
+
+#: src/settings.py:290
+msgid "Add to main menu"
+msgstr "Přidat do hlavního menu"
+
+#: src/settings.py:291
+msgid "Add archive enter shortcut to extensions menu"
+msgstr "Přidat zkratku pro vstup do archívu do menu rozšíření"
+
+#: src/settings.py:292
+msgid "Add search option in epg menu"
+msgstr "Přidat vyhledávání v archivu na dlouhé stisknutí EPG/INFO"
+
+#: src/settings.py:293
+msgid "Integrate into EPG viewer (need restart)"
+msgstr "Integrace do prohlížeče EPG (potřebný restart)"
+
+#: src/settings.py:295
+msgid "Number of history days in EPG viewer (need restart)"
+msgstr "Počet dnů historie v prohlížeči EPG (potřebný restart)"
+
+#: src/settings.py:296
+msgid "Add shortcut into OpenWebIf"
+msgstr "Přidat zástupce do OpenWebIf"
+
+#: src/settings.py:300
+msgid "CSFD plugin"
+msgstr "CSFD plugin"
+
+#: src/settings.py:318
+msgid "Choose automatically"
+msgstr "Vybrat automaticky"
+
+#: src/settings.py:337
+msgid "Player used for video playback"
+msgstr "Přehrávač používaný k přehrávání videa"
+
+#: src/settings.py:338
+msgid "Replace installed exteplayer3 with ArchivCZSK version"
+msgstr "Nahradit nainstalovaný exteplayer3 verzí z ArchivCZSK"
+
+#: src/settings.py:339
+msgid "RTMP Timeout"
+msgstr "Časový limit RTMP"
+
+#: src/settings.py:340
+msgid "RTMP Buffer"
+msgstr "RTMP zásobník"
+
+#: src/settings.py:341
+msgid "Confirm exit when closing player"
+msgstr "Potvrdit ukončení při opouštění přehrávače"
+
+#: src/settings.py:342
+msgid "Allow automatically changing audio track"
+msgstr "Povolit automatickou změnu zvukové stopy"
+
+#: src/settings.py:366
+msgid "Change parental control settings"
+msgstr "Změnit nastavení rodičovské kontroly"
+
+#: src/settings.py:368
+msgid "Your PIN code is set to default 0000. Please change it to your own value."
+msgstr "Váš PIN kód je nastaven na předvolený 0000. Prosím změňte ho na vaši vlastní hodnotu."
+
+#: src/settings.py:370
+msgid "Enable parental control"
+msgstr "Povolit rodičovskou kontrolu"
+
+#: src/settings.py:371
+msgid "Change parental control PIN"
+msgstr "Změnit PIN pro rodičovskou kontrolu"
+
+#: src/settings.py:372
+msgid "Show adult content"
+msgstr "Zobrazovat obsah pro dospělé"
+
+#: src/settings.py:373
+msgid "Show posters for adult content"
+msgstr "U obsahu pro dospělé zobrazovat postery"
 
 #: src/archivczsk.py:512
 msgid "You need to restart E2. Do you want to restart it now?"
@@ -1122,50 +1122,50 @@ msgstr "Při kontrole systému nebyl zjištěn žádný systémový plugin s ná
 msgid "You are using outdated image in your receiver without updated SSL certificates used for HTTPS communication. This can cause problems connecting to some sites or services. Outdated images are not supported and errors related to SSL communication will not be fixed. Update your image to latest version or switch to other image if current one doesn't get updates anymore."
 msgstr "Ve svém přijímači používáte zastaralé image bez aktualizovaných SSL certifikátů používaných pro HTTPS komunikaci. Může to způsobit problémy s připojením k některým stránkám nebo službám. Zastaralé image nejsou podporované a chyby souvisící s SSL komunikaci nebudou opravené. Aktualizujte své image na nejnovější verzi nebo přejděte na jiné, pokud už vaše aktuální nedostává další aktualizace."
 
-#: src/engine/player/player.py:151
+#: src/engine/player/player.py:150
 #, python-brace-format
 msgid "Player switched to {player}"
 msgstr "Přehrávač změněn na {player}"
 
-#: src/engine/player/player.py:318
+#: src/engine/player/player.py:317
 msgid "Stop playing this movie?"
 msgstr "Ukončit přehrávání videa?"
 
-#: src/engine/player/player.py:469 src/engine/player/player.py:477
+#: src/engine/player/player.py:468 src/engine/player/player.py:476
 msgid "Letterbox"
 msgstr "Letterbox"
 
-#: src/engine/player/player.py:470 src/engine/player/player.py:474
-#: src/engine/player/player.py:478
+#: src/engine/player/player.py:469 src/engine/player/player.py:473
+#: src/engine/player/player.py:477
 msgid "Pan&scan"
 msgstr "Pan&scan"
 
-#: src/engine/player/player.py:471 src/engine/player/player.py:475
+#: src/engine/player/player.py:470 src/engine/player/player.py:474
 msgid "Nonlinear"
 msgstr "Nonlinear"
 
-#: src/engine/player/player.py:472 src/engine/player/player.py:476
-#: src/engine/player/player.py:479
+#: src/engine/player/player.py:471 src/engine/player/player.py:475
+#: src/engine/player/player.py:478
 msgid "Just scale"
 msgstr "Just scale"
 
-#: src/engine/player/player.py:473
+#: src/engine/player/player.py:472
 msgid "PillarBox"
 msgstr "PillarBox"
 
-#: src/engine/player/player.py:515
+#: src/engine/player/player.py:514
 msgid "Aspect"
 msgstr "Poměr"
 
-#: src/engine/player/player.py:516
+#: src/engine/player/player.py:515
 msgid "Policy"
 msgstr "Policy"
 
-#: src/engine/player/player.py:554
+#: src/engine/player/player.py:553
 msgid "Show subservices"
 msgstr "Zobrazit titulky"
 
-#: src/engine/player/player.py:577
+#: src/engine/player/player.py:576
 msgid "Please select subservice..."
 msgstr "Prosím zvolte subservice..."
 
@@ -1193,35 +1193,43 @@ msgstr "Zobrazit/skrýt infobar"
 msgid "Switch player type"
 msgstr "Změnit typ přehrávače"
 
-#: src/engine/player/player.py:726
+#: src/engine/player/player.py:659
+msgid "Jump to previous mark"
+msgstr "Přejít na předchozí značku"
+
+#: src/engine/player/player.py:660
+msgid "Jump to next mark"
+msgstr "Přejít na další značku"
+
+#: src/engine/player/player.py:744
 msgid "Skip intro"
 msgstr "Přeskočit úvod"
 
-#: src/engine/player/player.py:728
+#: src/engine/player/player.py:746
 msgid "Skip credits"
 msgstr "Přeskočit titulky"
 
-#: src/engine/player/player.py:730
+#: src/engine/player/player.py:748
 msgid "Skip this part"
 msgstr "Přeskočit tuhle část"
 
-#: src/engine/player/player.py:823
+#: src/engine/player/player.py:841
 msgid "Resuming playback"
 msgstr "Obnovuji přehrávání"
 
-#: src/engine/player/player.py:832
+#: src/engine/player/player.py:850
 msgid "Resume playback from last play position?"
 msgstr "Obnovit přehrávání od poslední pozice?"
 
-#: src/engine/downloader.py:267 src/engine/items.py:202
+#: src/engine/downloader.py:268 src/engine/items.py:202
 msgid "succesfully finished"
 msgstr "úspěšně dokončeno"
 
-#: src/engine/downloader.py:270
+#: src/engine/downloader.py:271
 msgid "not succesfully finished"
 msgstr "neúspěšně dokončeno"
 
-#: src/engine/downloader.py:273
+#: src/engine/downloader.py:274
 msgid "downloading"
 msgstr "stahuji"
 
@@ -1273,7 +1281,7 @@ msgstr "Toto je bonusová funkcionalita dostupná pouze pro podporovatelé produ
 msgid "Do you want to know, how to get \"Supporter\" status?"
 msgstr "Chcete vědět, jak získat status \\\"Podporovatel\\\"?"
 
-#: src/engine/addon.py:615 src/resources/repositories/config.py:28
+#: src/engine/addon.py:615 src/resources/repositories/config.py:32
 msgid "General"
 msgstr "Všeobecné"
 
@@ -1804,35 +1812,39 @@ msgstr "Zadejte aktuální PIN ({ramaining_tries})"
 msgid "Default"
 msgstr "Předvolený"
 
-#: src/resources/repositories/config.py:32
+#: src/resources/repositories/config.py:24
+msgid "DVB TS"
+msgstr "DVB TS"
+
+#: src/resources/repositories/config.py:36
 msgid "Addon order"
 msgstr "Pořadí doplňku"
 
-#: src/resources/repositories/config.py:38
+#: src/resources/repositories/config.py:42
 msgid "Used player"
 msgstr "Používat přehrávač"
 
-#: src/resources/repositories/config.py:47
+#: src/resources/repositories/config.py:51
 msgid "Other"
 msgstr "Ostatní"
 
-#: src/resources/repositories/config.py:50
+#: src/resources/repositories/config.py:54
 msgid "Addon language"
 msgstr "Jazyk doplňku"
 
-#: src/resources/repositories/config.py:57
+#: src/resources/repositories/config.py:61
 msgid "Timeout"
 msgstr "Časový limit"
 
-#: src/resources/repositories/config.py:64
+#: src/resources/repositories/config.py:68
 msgid "Verify SSL certificates"
 msgstr "Kontrolovat SSL certifikáty"
 
-#: src/resources/repositories/config.py:70
+#: src/resources/repositories/config.py:74
 msgid "Show addon shortcut in main menu of Enigma"
 msgstr "Zobrazit zkratku na doplněk v hlavním menu Enigmy"
 
-#: src/resources/repositories/config.py:76
+#: src/resources/repositories/config.py:80
 msgid "Download path"
 msgstr "Adresář pro stahování"
 
