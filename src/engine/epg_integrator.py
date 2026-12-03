@@ -30,6 +30,11 @@ try:
 except ImportError:
 	EPGSelection = None
 
+try:
+	from Screens.EpgSelection import EPGSelectionBase
+except ImportError:
+	EPGSelectionBase = None
+
 # #################################################################################################
 
 def patch_histminutes():
@@ -116,9 +121,10 @@ def inject_archive_into_epg():
 	except:
 		log.debug("This image has not config.misc.epgcache_outdated_timespan option")
 
-	inject_play_button(EPGSelectionGrid)
-	inject_play_button(EPGSelectionSingle)
-	inject_play_button(EPGSelection)
+	inject_play_button(EPGSelectionBase)
+	for epg_component in (EPGSelectionGrid, EPGSelectionSingle, EPGSelection):
+		if epg_component is not None and (EPGSelectionBase is None or not issubclass(epg_component, EPGSelectionBase)):
+			inject_play_button(epg_component)
 	inject_play_button(GraphMultiEPG)
 
 	try:
@@ -147,10 +153,16 @@ def inject_play_button(epg_component, cooltv=False):
 
 	def __new__init__(self, *args, **kwargs):
 		original__init__(self, *args, **kwargs)
+
+		def play():
+			if getattr(self, "ChoiceBoxDialog", None) is not None:
+				return 0
+			return play_archive_entry(self, cooltv)
+
 		self["ArchivCZSKArchiveActions"] = HelpableActionMap(self, "ArchivCZSKArchivePlayActions",
 		{
-			"play": (lambda: play_archive_entry(self, cooltv), _("Play Archive")),
-		}, -2)
+			"play": (play, _("Play Archive")),
+		}, -1 if "epgcatchupactions" in self else -2)
 
 	epg_component.__init__ = __new__init__
 
@@ -238,7 +250,7 @@ def play_archive_entry(self, cooltv=False):
 			# obfuscated name for CoolTV Guide 8.0
 			event, service = self["list"].eCJvrXlkJ()[:2]
 		else:
-			event, service = self["list"].getCurrent()[:2]
+			event, service = self["list%s" % getattr(self, "activeList", "")].getCurrent()[:2]
 	except:
 		log.error(traceback.format_exc())
 
