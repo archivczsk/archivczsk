@@ -1,3 +1,13 @@
+ArchivCZSK 4.0.0, 01.12.2026
+    - pridanie podpory pre ExteplayerService - alternatívu ku ServiceApp
+    - nová konfiguračná voľba pre doplnky pre voľbu prehrávača
+    - možnosť nastaviť prehrávač globálne pre všetky doplnky v nastaveniach ArchivCZSK
+    - prehrávač sa po novom vyberá automaticky - z dostupných sa vyberie ten najlepší
+    - nahradenie systémového exteplayer3 je predvolene zapnuté
+    - pridaný exteplayer3 a ffmpeg pre AARCH64 architektúru
+    - oprava pádu pri ukončovaní prerhávača na OpenATV 8.0
+    - oprava integrácie do EPG pre OpenATV 8.0
+
 ArchivCZSK 3.9.5, 23.11.2026
     - pre sťahovanie sa predvolene vždy použije ffmpeg z ArchivCZSK
     - pridaný repozitár pre službu CZtor - kto má záujem, tak si ho môže aktivovať pomocou Manažéra doplnkov

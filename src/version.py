@@ -1,5 +1,5 @@
 title = "ArchivCZSK"
-version = "3.9.5"
+version = "4.0.0"
 author = "archivczsk"
 description = "Playing CZ/SK archives"
 url = "https://github.com/archivczsk/archivczsk/"
