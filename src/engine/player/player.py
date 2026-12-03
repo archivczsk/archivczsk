@@ -649,6 +649,7 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		self.old_position = -1
 		self.auto_skip = {}
 		self.has_cue_sheets = False
+		self.remove_resume_popup = False
 
 		self["actions"] = HelpableActionMap(self, "ArchivCZSKMoviePlayerActions", {
 			"showPlaylist": (boundFunction(self.player_callback, ("playlist", "show",)), _("Show playlist")),
@@ -716,7 +717,9 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		del self.__timer_watching
 		del self.__timer_tracks_setup
 		del self.__timer_skip_notification
-		RemovePopup(self.RESUME_POPUP_ID)
+		if self.remove_resume_popup:
+			RemovePopup(self.RESUME_POPUP_ID)
+			self.remove_resume_popup = False
 		self.session.deleteDialog(self.status_dialog)
 		self.session.deleteDialog(self.skip_dialog)
 
@@ -825,8 +828,9 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 					self.doSeek(self.__resume_time_sec * 90000)
 
 				self.__resume_time_sec = None
-				if self.__resume_popup:
+				if self.remove_resume_popup:
 					RemovePopup(self.RESUME_POPUP_ID)
+					self.remove_resume_popup = False
 			if self.__subtitles_url:
 				self.loadSubs(toString(self.__subtitles_url))
 
@@ -842,6 +846,7 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 				AddNotificationWithID(self.RESUME_POPUP_ID,
 						MessageBox, _("Resuming playback"), timeout=0,
 						type=MessageBox.TYPE_INFO, enable_input=False)
+				self.remove_resume_popup = True
 			elif result == False:
 				self.__resume_time_sec = None
 
