@@ -1,3 +1,9 @@
+ArchivCZSK 4.01, 09.12.2026
+    - pridaná podpora pre systémový LCD/VFD skin v prehrávači
+    - pri sťahovaní video súborov sa automaticky vyberie video stopa s najvyššou kvalitou
+    - oprava pádu pri kontrole integrity virtuálneho doplnku
+    - oprava možného pádu ak je nastavený nepodporovaný jazyk
+
 ArchivCZSK 4.0.0, 01.12.2026
     - pridanie podpory pre ExteplayerService - alternatívu ku ServiceApp
     - nová konfiguračná voľba pre doplnky pre voľbu prehrávača
