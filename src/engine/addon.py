@@ -511,7 +511,7 @@ class AddonLanguage(object):
 		if os.path.isfile(language_file_path):
 			return XmlGettext(language_file_path)
 		else:
-			log.error("%s cannot find language file %s, skipping %s language..", self, language_file_path, language_id)
+			log.debug("%s cannot find language file %s, skipping %s language..", self, language_file_path, language_id)
 			return DummyGettext()
 
 	def language_name_to_id(self, language_name):
@@ -522,7 +522,7 @@ class AddonLanguage(object):
 			return None
 
 	def get_localized_string(self, string_id, lang_id):
-		return self.languages[lang_id].gettext(str(string_id))
+		return self.languages.get(lang_id, 'en').gettext(str(string_id))
 
 	# only for backward compatibility with tools_archivczsk <= 2.15
 	def get_language(self):
