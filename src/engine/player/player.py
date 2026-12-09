@@ -593,6 +593,9 @@ class InfoBarSubservicesSupport(object):
 			self.seekToPts(self.session, self.__playpos)
 			del self.__playpos
 
+class InfoBarMoviePlayerSummary(Screen):
+	pass
+
 class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBarSubtitleSupport, InfoBarSeek, InfoBarCueSheetSupport,
 		InfoBarAudioSelection, InfoBarSubservicesSupport, InfoBarNotifications,
 		InfoBarShowHide, InfoBarAspectChange, HelpableScreen, Screen):
@@ -1163,3 +1166,6 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 
 			# start timer to for handling skip notifications
 			self.__timer_seek_notification.start(1000, True)
+
+	def createSummary(self):
+		return InfoBarMoviePlayerSummary
