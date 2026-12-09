@@ -443,6 +443,12 @@ class FFMpegDownload(DownloadProcessMixin, Download):
 
 	def _buildCmd(self):
 		cmd = get_ffmpeg_path()
+
+		if cmd == '/usr/bin/ffmpeg':
+			legacy_ffmpeg = True
+		else:
+			legacy_ffmpeg = False
+
 		if self.quiet:
 			cmd += ' -loglevel fatal'
 
@@ -456,7 +462,10 @@ class FFMpegDownload(DownloadProcessMixin, Download):
 		if self.url2:
 			cmd += " -i '%s' -i '%s' -c:v copy -c:a copy -c:s copy -map 0 -map 1 %s" % (self.url, self.url2, self.local)
 		else:
-			cmd += " -i '%s' -c:v copy -c:a copy -c:s copy -map 0 %s" % (self.url, self.local)
+			if legacy_ffmpeg:
+				cmd += " -i '%s' -c:v copy -c:a copy -c:s copy -map 0 %s" % (self.url, self.local)
+			else:
+				cmd += " -i '%s' -c:v copy -c:a copy -c:s copy -map 0:v:best_resolution -map 0:a? -map 0:s? %s" % (self.url, self.local)
 
 		#log.logDebug("Download cmd:\n%s"%cmd)
 		return cmd
