@@ -127,9 +127,15 @@ class VideoAddonItemHandlerTemplate(ItemHandler):
 			elif item.first_open:
 				item.first_open = False
 				if config.plugins.archivCZSK.checkAddonsIntegrity.value:
-					integrity_result = [ (addon, addon.check_addon_integrity(),) ]
+					addon_to_check = addon
 
-					for a in get_dependency_addons(addon):
+					if addon.is_virtual():
+						from ...archivczsk import ArchivCZSK
+						addon_to_check = ArchivCZSK.get_addon(addon.real_id)
+
+					integrity_result = [ (addon_to_check, addon_to_check.check_addon_integrity(),) ]
+
+					for a in get_dependency_addons(addon_to_check):
 						integrity_result.append( (a, a.check_addon_integrity(),) )
 
 					if any(not result[1] for result in integrity_result):
