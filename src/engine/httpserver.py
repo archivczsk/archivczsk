@@ -84,7 +84,7 @@ class AddonHttpRequestHandler(object):
 			host = request.headers.get('Host').split(':')
 			server_name = host[0]
 			server_port = host[1] if len(host) > 1 else request.server.server_port
-			return "http://%s:%d/%s" % (server_name, server_port, self.name)
+			return "http://%s:%s/%s" % (server_name, server_port, self.name)
 
 	# #################################################################################################
 
@@ -105,10 +105,19 @@ class AddonHttpRequestHandler(object):
 	# #################################################################################################
 
 	def reply_redirect(self, request, redirect_url ):
+		# if redirect URL points to localhost endpoint but the request is coming to a different endpoint, rewrite the URL to use the request's endpoint
+		localhost_endpoint = "http://127.0.0.1:%s/%s" % (request.server.server_port, self.name)
+		request_endpoint = self.get_endpoint(request)
+
+		if redirect_url.startswith(localhost_endpoint) and localhost_endpoint != request_endpoint:
+			redirect_url = request_endpoint + redirect_url[len(localhost_endpoint):]
+
 		request.send_response(302)
 		request.send_header("Location", redirect_url)
 		request.send_header("content-type", "text/plain")
 		return None
+
+	# #################################################################################################
 
 	def reply_ok(self, request, data, content_type=None, raw=False ):
 		request.send_response(200)
