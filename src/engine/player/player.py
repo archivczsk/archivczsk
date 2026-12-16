@@ -463,7 +463,7 @@ class StatusScreen(Screen):
 		self.show()
 		self.timer.start(timeout, True)
 
-class InfoBarAspectChange(object):
+class ArchivCZSKInfoBarAspectChange(object):
 
 	V_DICT = {'16_9_letterbox'	: {'aspect' : '16:9', 'policy2' : 'letterbox', 'title'	 : '16:9 ' + _("Letterbox")},
 		   '16_9_panscan'		: {'aspect' : '16:9', 'policy2' : 'panscan', 'title'	 : '16:9 ' + _("Pan&scan")},
@@ -497,7 +497,7 @@ class InfoBarAspectChange(object):
 			self.defaultPolicy2 = None
 		self.currentVMode = self.V_MODES[0]
 
-		self["aspectChangeActions"] = HelpableActionMap(self, "InfobarAspectChangeActions",
+		self["aspectChangeActions"] = HelpableActionMap(self, "ArchivCZSKInfobarAspectChangeActions",
 			{
 			 "aspectChange":(self.aspectChange, ("Change aspect ratio"))
 			  }, -3)
@@ -598,7 +598,7 @@ class InfoBarMoviePlayerSummary(Screen):
 
 class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBarSubtitleSupport, InfoBarSeek, InfoBarCueSheetSupport,
 		InfoBarAudioSelection, InfoBarSubservicesSupport, InfoBarNotifications,
-		InfoBarShowHide, InfoBarAspectChange, HelpableScreen, Screen):
+		InfoBarShowHide, ArchivCZSKInfoBarAspectChange, HelpableScreen, Screen):
 
 	RESUME_POPUP_ID = "aczsk_resume_popup"
 
@@ -630,7 +630,7 @@ class ArchivCZSKMoviePlayer(InfoBarBase, SubsSupport, SubsSupportStatus, InfoBar
 		InfoBarAudioSelection.__init__(self)
 		InfoBarNotifications.__init__(self)
 		InfoBarSubservicesSupport.__init__(self)
-		InfoBarAspectChange.__init__(self)
+		ArchivCZSKInfoBarAspectChange.__init__(self)
 		self.postAspectChange.append(self.__aspect_changed)
 		HelpableScreen.__init__(self)
 		self.status_dialog = self.session.instantiateDialog(StatusScreen)

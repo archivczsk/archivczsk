@@ -55,18 +55,9 @@
 		<key id="KEY_0" mapto="switchPlayer" flags="m" />
 	</map>
 
-	<map context="InfobarAspectChangeActions">
+	<map context="ArchivCZSKInfobarAspectChangeActions">
 		<key id="KEY_ZOOM" mapto="aspectChange" flags="m" />
 		<key id="KEY_5" mapto="aspectChange" flags="m" />
-	</map>
-
-	<map context="InfobarAudioSelectionActions">
-		<key id="KEY_AUDIO" mapto="audioSelection" flags="m" />
-	</map>
-
-	<map context="SubtitlesActions">
-		<key id="KEY_SUBTITLE" mapto="subtitles" flags="m" />
-		<key id="KEY_TEXT" mapto="subtitles" flags="m" />
 	</map>
 
 	<map context="ArchivCZSKArchivePlayActions">
