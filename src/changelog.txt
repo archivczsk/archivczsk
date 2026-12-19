@@ -1,3 +1,7 @@
+ArchivCZSK 4.0.3, 19.12.2026
+    - finálna oprava loadera pre šifrované doplnky pre MIPSEL
+    - povolenie aktualizácie bez reštartu pre MIPSEL
+
 ArchivCZSK 4.0.2, 19.12.2026
     - oprava presmerovania u HTTP v prípade, že požiadavka prišla z inej adresy ako 127.0.0.1
     - oprava duplicitných registrácii klávesov, ktorá robila problém u OpenATV
