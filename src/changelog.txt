@@ -1,3 +1,9 @@
+ArchivCZSK 4.0.2, 19.12.2026
+    - oprava presmerovania u HTTP v prípade, že požiadavka prišla z inej adresy ako 127.0.0.1
+    - oprava duplicitných registrácii klávesov, ktorá robila problém u OpenATV
+    - pokus o opravu načítavania šifrovaných doplnkov pre MIPSEL prijímače s chybou inicializácie FPU jednotky
+    - vypnutie aktualizácie ArchivCZSK bez reštartu pre MIPSEL (aktualizácia doplnkov bez reštartu zostáva povolená)
+
 ArchivCZSK 4.01, 09.12.2026
     - pridaná podpora pre systémový LCD/VFD skin v prehrávači
     - pri sťahovaní video súborov sa automaticky vyberie video stopa s najvyššou kvalitou
