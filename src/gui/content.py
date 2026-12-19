@@ -1,7 +1,6 @@
 import copy
 import os
 import traceback
-import platform
 
 from Components.ActionMap import ActionMap
 from Components.Label import Label
@@ -439,7 +438,7 @@ class ArchivCZSKVideoAddonsManagementScreen(BaseContentScreen, TipBar):
 					reload_needed = True
 
 			if reload_needed:
-				if config.plugins.archivCZSK.no_restart and platform.machine() != "mips":
+				if config.plugins.archivCZSK.no_restart:
 					ArchivCZSK.reload_needed(True)
 				else:
 					ArchivCZSK.__need_restart = True

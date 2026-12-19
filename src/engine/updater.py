@@ -11,7 +11,6 @@ import traceback
 import threading
 import json
 import requests
-import platform
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from .tools import util, parser
@@ -211,7 +210,7 @@ class ArchivUpdater(RunNext):
 		self.removeTempFiles()
 
 		# restart enigma
-		if config.plugins.archivCZSK.no_restart.value and self.check_api_level() and platform.machine() != "mips":
+		if config.plugins.archivCZSK.no_restart.value and self.check_api_level():
 			self.session.openWithCallback(self.reloadArchiv, MessageBox, _("Update complete. Please start ArchivCZSK again."), type=MessageBox.TYPE_INFO)
 		else:
 			self.session.openWithCallback(self.restartArchiv, MessageBox, _("Update ArchivCZSK complete."), type=MessageBox.TYPE_INFO)
