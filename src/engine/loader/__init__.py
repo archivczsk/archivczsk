@@ -5,11 +5,14 @@ import ctypes
 import os
 import sys
 import types
+from ..tools.stbinfo import stbinfo
+from ..tools.lang import _
 
 _PAYLOAD_MAGIC = b"&PYME1"
 
 class EncryptedModuleError(ImportError):
 	pass
+
 
 _NATIVE = None
 
@@ -24,7 +27,6 @@ def _get_status():
 def loading_started():
 	status = _get_status()
 	if status == "FAILED":
-		from ..tools.lang import _
 		raise EncryptedModuleError(_("Encrypted-module loader failed to load previously and is disabled"))
 	elif status == "SUCCESS":
 		return
@@ -39,14 +41,10 @@ def loading_finished():
 
 def get_native_loader():
 	global _NATIVE
-
 	if _NATIVE is None:
-		import platform
-
 		try:
-			_NATIVE = ctypes.PyDLL(os.path.join(os.path.dirname(__file__), "_loader_%s.so" % platform.machine()))
+			_NATIVE = ctypes.PyDLL(os.path.join(os.path.dirname(__file__), "_loader_%s.so" % stbinfo.hw_arch))
 		except OSError as error:
-			from ..tools.lang import _
 			raise EncryptedModuleError(_("Cannot load encrypted-module loader") + ": %s" % error)
 
 		_NATIVE.execute_file.argtypes = [ctypes.c_char_p, ctypes.py_object]
@@ -63,7 +61,6 @@ def _execute_source(module, payload_path):
 	loading_finished()
 
 	if result != 0:
-		from ..tools.lang import _
 		messages = {
 			1: _("Cannot read encrypted module"),
 			2: _("Invalid encrypted module format"),
@@ -164,6 +161,9 @@ class _EncryptedModuleFinder(object):
 
 
 def install_encrypted_loader():
+	# if _get_status() == "FAILED":
+	# 	raise EncryptedModuleError(_("Encrypted-module loader failed to load previously and is disabled"))
+
 	for finder in sys.meta_path:
 		if isinstance(finder, _EncryptedModuleFinder):
 			return
@@ -175,12 +175,3 @@ def uninstall_encrypted_loader():
 		if isinstance(finder, _EncryptedModuleFinder):
 			sys.meta_path.remove(finder)
 			return
-
-def preload_native_loader():
-	try:
-		loading_started()
-		get_native_loader()
-		loading_finished()
-	except:
-		import traceback
-		traceback.print_exc()
