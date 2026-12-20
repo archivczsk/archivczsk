@@ -317,7 +317,7 @@
                     const $el = $(this);
                     const val = $el.is(':checkbox') ? $el.is(':checked') : $el.val();
                     if (String(val) !== String($el.data('original'))) {
-                        changes.push({ name: $el.attr('name'), value: val });
+                        changes.push({ name: $el.attr('name'), value: val, sensitive: $el.is(':password') });
                     }
                 });
 

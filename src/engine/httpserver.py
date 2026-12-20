@@ -325,7 +325,7 @@ class ArchivCZSKAddonsSettingsHandler(object):
 		addon.settings.pause_change_notifiers()
 
 		for setting in json.loads(request.read()):
-			log.info("[%s] setting %s to %s" % (addon, setting['name'], setting['value']))
+			log.info("[%s] setting %s to %s" % (addon, setting['name'], '****' if setting.get('sensitive') else setting['value']))
 			addon.set_setting(setting['name'], setting['value'])
 
 		addon.settings.unpause_change_notifiers()
