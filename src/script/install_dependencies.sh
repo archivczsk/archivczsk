@@ -9,11 +9,44 @@ run()
 {
 	echo "Script started at `date`"
 
-	if [ `python -V | cut -d ' ' -f 2 | cut -d '.' -f1` = 3 ]; then
-		echo "Detected system based on python3"
+	# detect python version that installed enigma is using
+	ENIGMA_PID=$(pidof enigma2)
+
+	if [ "$ENIGMA_PID" = "" ]; then
+		echo "Enigma2 is not running - checking python version based on system default python"
+
+		if [ -e /usr/bin/python ]; then
+			if [ "`/usr/bin/python -V 2>&1 | cut -d ' ' -f 2 | cut -d '.' -f1`" = "3" ]; then
+				echo "System default python is python3"
+				PYTHON_VERSION=3
+			else
+				echo "System default python is python2"
+				PYTHON_VERSION=2
+			fi
+		elif [ -e /usr/bin/python3 ]; then
+			echo "python3 binary found - assuming system default is python3"
+			PYTHON_VERSION=3
+		else
+			echo "python3 binary not found - assuming system default is python2"
+			PYTHON_VERSION=2
+		fi
+	else
+		echo "Enigma2 is running with PID $ENIGMA_PID"
+
+		if [ "`grep libpython3 /proc/$ENIGMA_PID/maps`" != "" ]; then
+			echo "Enigma2 is using python3"
+			PYTHON_VERSION=3
+		else
+			echo "Enigma2 is using python2"
+			PYTHON_VERSION=2
+		fi
+	fi
+
+	if [ "$PYTHON_VERSION" = "3" ]; then
+		echo "Detected system is based on python3"
 		PKGS=$DEP_PY3
 	else
-		echo "Detected system based on python2"
+		echo "Detected system is based on python2"
 		PKGS=$DEP_PY2
 	fi
 
@@ -81,4 +114,8 @@ run()
 	echo "$PKG_SYSTEM finished"
 }
 
-run > $log_file 2>&1
+if [ "$1" = "stdout" ]; then
+	run
+else
+	run > $log_file 2>&1
+fi
