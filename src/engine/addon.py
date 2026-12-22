@@ -674,8 +674,8 @@ class AddonSettings(object):
 
 	def dict(self, filter_sensitive=False):
 		ret = {}
-		for s in self.main.dict().keys():
-			if filter_sensitive and isinstance(s, ConfigPassword):
+		for s, e in self.main.dict().items():
+			if filter_sensitive and (isinstance(e, ConfigPassword) or s in ('username', 'pin')):
 				continue
 
 			ret[s] = self.get_setting(s)
