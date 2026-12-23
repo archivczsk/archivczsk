@@ -1,3 +1,6 @@
+ArchivCZSK 4.0.5, 23.12.2026
+    - oprava filtrovania citlivých dát pri posielaní hlásení o chybe
+
 ArchivCZSK 4.0.4, 21.12.2026
     - oprava čistenia inštalačného adresára pre OpenPLi 10 a OpenATV 8.x
     - oprava inštalácie závislostí pre OpenPLi 10
