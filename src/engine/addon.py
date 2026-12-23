@@ -675,7 +675,7 @@ class AddonSettings(object):
 	def dict(self, filter_sensitive=False):
 		ret = {}
 		for s, e in self.main.dict().items():
-			if filter_sensitive and (isinstance(e, ConfigPassword) or s in ('username', 'pin')):
+			if filter_sensitive and (isinstance(e, ConfigPassword) or getattr(e, '__archivczsk_sensitive', False) or s in ('username', 'pin')):
 				continue
 
 			ret[s] = self.get_setting(s)
@@ -731,6 +731,7 @@ class AddonSettings(object):
 			return
 
 		entry['component'] = getattr(self.main, entry['id'])
+		setattr(entry['component'], '__archivczsk_sensitive', (entry.get('sensitive') == 'true'))
 
 	def export_entry(self, entry):
 		ret = {
